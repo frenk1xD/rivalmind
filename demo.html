@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m01Mf3CoAs7t7P9vLUcae4l8We4qrQyqIV6DNEMFw/s=' 'sha256-/nIaSPPiZXJQrBLspfJQo/hIEM7jzJvGayQX3hu4nhY='; style-src 'sha256-pY1HwuJk1xjom5FIFe4YxZcQqyC4xPvtX9ucHc3frqs='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="rm-session" content="portfolio-demo">
+ <title>RivalMind · Portfolio demo</title>
+ <style>:root{color-scheme:dark;--bg:#10131b;--sidebar:#141823;--panel:#191e2b;--panel2:#202637;--line:#2b3243;--text:#f0f2f8;--muted:#9ca7bc;--accent:#8b9bff;--accent2:#aab5ff;--green:#60d4ad;--orange:#f1be72;--red:#f1909a;--radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}[hidden]{display:none!important}.layout{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}.sidebar{height:100vh;position:sticky;top:0;background:var(--sidebar);border-right:1px solid var(--line);padding:28px 18px 22px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:750;letter-spacing:-1px;padding:0 4px}.brand>div>span{color:var(--accent)}.brandmark{width:42px;height:42px;background:linear-gradient(135deg,#a0adff,#6b79db);border-radius:13px;display:grid;place-items:center;color:#191c30;font-weight:900;font-size:27px;box-shadow:0 5px 20px #6b79db30}.brand small,.workspace small,.side-bottom small{font-size:11px;display:block;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:3px}.workspace{border:1px solid var(--line);border-radius:11px;padding:11px;display:flex;gap:10px;align-items:center;margin:33px 0 25px;background:#1a1f2c}.avatar{background:#373f5d;display:grid;place-items:center;width:35px;height:35px;border-radius:9px;color:#c5ceff;font-size:12px;font-weight:700}.workspace strong{font-size:13px}.sidebar nav{display:grid;gap:5px}.nav{display:flex;align-items:center;gap:10px;padding:13px 12px;border:1px solid transparent;color:var(--muted);background:none;border-radius:9px;text-align:left;font-size:14px;font-weight:550}.nav:hover{background:#222839;color:var(--text)}.nav.active{border-color:#3c4568;background:#2a3049;color:#d4dbff}.nav-icon{font-size:19px;min-width:23px;line-height:1;text-align:center}.nav-count{margin-left:auto;font-size:11px;border-radius:6px;padding:2px 6px;background:#3e4767;color:#e4e8ff}.side-bottom{margin-top:auto;padding:16px 6px 0;border-top:1px solid var(--line)}.connection{display:flex;gap:8px;align-items:center;font-weight:650;font-size:13px;margin-bottom:6px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}.dot.waiting{background:var(--orange)}.dot.error{background:var(--red)}
+main{min-width:0;max-width:1500px;width:100%;margin:auto;padding:29px 36px 48px}.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:23px;border-bottom:1px solid var(--line);margin-bottom:25px}.breadcrumb{font-size:12px;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:-.8px;margin-top:8px}h2{font-size:19px;letter-spacing:-.35px}h3{font-size:16px}.top-actions{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;color:var(--text);font-weight:650;white-space:nowrap;transition:background .15s}.button.primary{background:#8999ff;color:#161b31;border-color:transparent}.button.primary:hover{background:#a5b3ff}.button.secondary{background:#202637}.button.secondary:hover{background:#2a3246}.button.danger{background:#3b2935;border-color:#68404d;color:var(--red)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:27px 28px;border:1px solid #3a4567;border-radius:var(--radius);background:radial-gradient(ellipse at 85% 15%,#37446b 0,transparent 47%),linear-gradient(110deg,#252d47,#1b2338);margin-bottom:23px}.hero h2{font-size:26px;letter-spacing:-.7px;margin:12px 0 8px}.hero p,.section-head p,.rag-intro p,.muted{color:var(--muted);font-size:13px;line-height:1.55}.live-label{display:flex;align-items:center;gap:8px;color:#a9e8d2;font-size:12px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:28px}.metric-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px 19px;min-width:0}.metric-label{color:var(--muted);display:flex;justify-content:space-between;gap:5px;font-size:12px}.metric-label span{color:var(--accent);font-size:15px}.metric-value{font-size:32px;font-weight:700;letter-spacing:-1.2px;margin:9px 0 4px;font-variant-numeric:tabular-nums}.metric small{color:var(--muted);font-size:11px}.section-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:28px 0 13px}.section-head p{margin-top:5px}.reports-grid,.competitor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.report,.competitor,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);min-width:0}.report{padding:18px;display:flex;flex-direction:column;gap:10px}.report-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.report h3{font-size:16px;line-height:1.4;overflow-wrap:anywhere}.report p{line-height:1.55;color:#dbe0eb;overflow-wrap:anywhere}.report .impact{color:var(--muted);font-size:13px}.report details{border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:13px}.report details summary{cursor:pointer;font-weight:600}.report details p{margin-top:8px;font-size:13px}.report-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:auto;font-size:12px;color:var(--muted)}.badge{font-size:11px;border-radius:6px;padding:4px 7px;background:#2c3651;color:#c3ccff;white-space:nowrap}.badge.good{background:#203d38;color:var(--green)}.badge.warn{background:#493b2b;color:var(--orange)}.badge.bad{background:#482e3b;color:var(--red)}.badge.neutral{background:#293142;color:#b0bdd4}.panel{overflow:hidden}.table-wrap{overflow:auto}.table{border-collapse:collapse;width:100%;font-size:13px;min-width:550px}.table th{color:var(--muted);text-align:left;font-size:11px;font-weight:650;background:#1b2130;padding:11px 15px}.table td{padding:13px 15px;border-top:1px solid var(--line);vertical-align:middle}.table td:first-child{font-weight:650}.table .url{max-width:380px;overflow-wrap:anywhere;font-size:12px;font-weight:400}.digest{padding:17px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.digest p{color:var(--muted)}.competitor{padding:18px}.competitor-head{display:flex;align-items:center;gap:11px}.logo-square{width:41px;height:41px;border-radius:10px;display:grid;place-items:center;background:#2d3853;color:#c4d0ff;font-weight:800;font-size:17px}.competitor-head small{color:var(--muted);font-size:12px}.competitor-head .badge{margin-left:auto}.competitor-info{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:17px;color:var(--muted);font-size:12px}.filter-row{display:flex;gap:12px;margin-bottom:16px}.filter-row input{flex:1}.filter-row select{min-width:160px}input,textarea,select{padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:#121722;color:var(--text);width:100%;min-width:0}input::placeholder,textarea::placeholder{color:#768198}input:focus,textarea:focus,select:focus{border-color:var(--accent);outline:none}textarea{resize:vertical}.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:24px;color:var(--muted);text-align:center;grid-column:1/-1}.rag-intro{text-align:center;max-width:680px;margin:28px auto 23px}.ai-mark{display:grid;place-items:center;background:#272e48;border:1px solid #454f7c;color:var(--accent2);font-size:34px;margin:0 auto 15px;width:64px;height:64px;border-radius:20px}.rag-intro h2{font-size:26px;margin-bottom:9px}.prompt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:850px;margin:0 auto 17px}.prompt{color:var(--text);background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:10px;text-align:left;font-weight:550;display:flex;justify-content:space-between;gap:10px}.prompt span{color:var(--accent)}.prompt:hover{border-color:var(--accent)}.ask-box{max-width:850px;margin:auto;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}label{display:block;font-size:12px;font-weight:650;color:var(--muted);margin-bottom:7px}.ask-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px}.ask-actions span{font-size:12px;color:var(--muted)}#answer{max-width:850px;margin:20px auto}.answer-panel{padding:22px}.answer-panel h3{margin-bottom:12px}.answer-text{white-space:pre-wrap;line-height:1.7;color:#e2e6ef;overflow-wrap:anywhere;margin:10px 0 20px}.citation{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.citation small{color:var(--muted);display:block;margin-top:6px}.banner{padding:12px 15px;margin:0 0 17px;border:1px solid #4a586d;background:#232f41;color:#dae7ff;border-radius:9px}.banner.error{border-color:#754552;background:#3c2933;color:#ffadb4}dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:25px;width:min(480px,94vw)}dialog::backdrop{background:#080a11b0;backdrop-filter:blur(2px)}.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.icon-button{background:none;border:none;color:var(--muted);font-size:24px;line-height:1}.field{margin:12px 0}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}#modal-error{color:var(--red);margin-top:9px;font-size:12px}
+@media(max-width:1000px){.layout{grid-template-columns:200px minmax(0,1fr)}main{padding:24px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{padding:22px 12px}.brand{font-size:20px}.brandmark{width:35px;height:35px}.hero h2{font-size:22px}}@media(max-width:700px){.layout{display:block}.sidebar{position:static;height:auto;padding:13px 15px;border-right:0;border-bottom:1px solid var(--line)}.brand{font-size:19px}.workspace,.side-bottom,.nav-icon{display:none}.sidebar nav{display:flex;overflow:auto;margin-top:13px;gap:4px}.nav{white-space:nowrap;font-size:12px;padding:8px 10px}.nav-count{display:none}main{padding:18px 15px}.topbar{align-items:center}.top-actions #last-refresh{display:none}h1{font-size:23px}.hero{padding:20px;display:block}.hero button{margin-top:16px}.reports-grid,.competitor-grid,.prompt-grid{grid-template-columns:1fr}.metric{padding:15px}.metric-value{font-size:28px}.metric-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.metric-grid.three .metric{padding:10px}.metric-grid.three .metric-label{font-size:10px}.section-head{align-items:flex-start}.section-head h2{font-size:17px}.section-head .button{font-size:12px;padding:9px}.ask-actions{flex-wrap:wrap}.filter-row{flex-direction:column}.rag-intro{margin:10px auto 18px}}
+
+/* Catalog controls and grouped, multi-source forms */
+.competitor-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))}
+.competitor-head .competitor-name{min-width:0;overflow-wrap:anywhere}
+.competitor-head .badge{white-space:normal;text-align:center}
+.competitor-actions{display:flex;gap:6px;flex-wrap:wrap}
+.competitor-actions .button,.source-row .button{padding:7px 10px;font-size:12px}
+.competitor-sources{display:grid;gap:0;margin-top:14px;border-top:1px solid var(--line)}
+.source-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.source-row:last-child{border-bottom:0;padding-bottom:0}
+.source-info{min-width:0;display:grid;gap:6px}
+.source-info .badge{justify-self:start}
+.source-title{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.source-url{font-size:12px;overflow-wrap:anywhere}
+.competitor-sources>p{padding-top:12px}
+dialog{width:min(650px,94vw);max-height:90vh;overflow:auto}
+.source-editor{display:grid;gap:12px;margin:16px 0}
+.source-inputs{display:grid;gap:12px}
+.source-input-row{min-width:0;padding:12px;border:1px solid var(--line);border-radius:9px;margin:0}
+.source-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.source-row-head .button{font-size:12px;padding:6px 9px}
+.source-field-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.source-field-grid .field{margin-bottom:0}
+@media(max-width:550px){.source-field-grid{grid-template-columns:1fr}.competitor-head{flex-wrap:wrap}.competitor-head .badge{margin-left:0}.source-row{align-items:flex-start}}
+
+.demo-review-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.demo-digest summary{cursor:pointer;font-weight:600}
+.demo-digest p{margin:.75rem 0 0}
+.demo-digest[open]{flex-basis:100%}
+.demo-digest-text{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.demo-digest-text section{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.demo-digest-text h4{margin:0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><span class="brandmark" aria-hidden="true">R</span><div>Rival<span>Mind</span><small>Competitor intelligence</small></div></div>
+ <div class="workspace"><span class="avatar" aria-hidden="true">RM</span><div><strong>Demo Agency</strong><small>Portfolio demo</small></div></div>
+ <nav aria-label="Main navigation">
+  <button class="nav active" data-page="overview" aria-current="page"><span class="nav-icon" aria-hidden="true">◫</span>Overview</button>
+  <button class="nav" data-page="competitors"><span class="nav-icon" aria-hidden="true">◉</span>Competitors</button>
+  <button class="nav" data-page="reports"><span class="nav-icon" aria-hidden="true">▤</span>Reports</button>
+  <button class="nav" data-page="inbox"><span class="nav-icon" aria-hidden="true">▣</span>Review inbox<span class="nav-count" id="nav-pending">–</span></button>
+  <button class="nav" data-page="rag"><span class="nav-icon" aria-hidden="true">✧</span>Ask RivalMind</button>
+ </nav>
+ <div class="side-bottom"><div class="connection"><span id="connection-dot" class="dot waiting"></span><span id="connection-text">Connecting…</span></div><small>Fictional data · Offline demo</small></div>
+</aside>
+<main>
+ <header class="topbar"><div><span class="breadcrumb">Workspace / <span id="crumb">Overview</span></span><h1 id="page-title">Overview</h1></div><div class="top-actions"><span id="last-refresh">–</span><button id="refresh" class="button secondary">↻ Refresh</button></div></header>
+ <p id="demo-notice" class="banner" hidden>Portfolio demo with fictional data. This session resets when you reload.</p>
+ <div id="banner" class="banner" hidden role="status"></div>
+ <section id="overview" class="page">
+  <div class="hero"><div><span class="live-label"><i class="dot"></i> Competitor monitoring</span><h2>What changed in the market</h2><p>Track public sources and review approved findings with evidence.</p></div><button class="button primary" data-open="rag">Ask RivalMind <span>↗</span></button></div>
+  <div class="metric-grid" id="metrics"></div>
+  <div class="section-head"><div><h2>Recently approved</h2><p>Findings reviewed by a person</p></div><button class="button secondary" data-open="reports">All reports →</button></div>
+  <div class="reports-grid" id="recent-reports"></div>
+  <div class="section-head"><div><h2>Source status</h2><p>Last check and next collection for each source</p></div></div>
+  <div class="panel" id="schedule"></div>
+  <div class="section-head"><h2>Daily digest</h2></div><div class="panel digest" id="digest"></div>
+ </section>
+ <section id="competitors" class="page" hidden>
+  <div class="section-head"><div><h2>Competitor catalogue</h2><p>Manage sources and monitoring for each competitor.</p></div><button class="button primary" id="add-competitor">+ Competitor</button></div>
+  <div id="competitor-list" class="competitor-grid"></div>
+ </section>
+ <section id="reports" class="page" hidden>
+  <div class="section-head"><div><h2>Approved intelligence</h2><p>Changes, potential impact, and recommended actions</p></div></div>
+  <div class="filter-row"><input id="report-search" type="search" placeholder="Find a report…" aria-label="Find a report"><select id="report-category" aria-label="Category"><option value="">All categories</option><option value="feature">Feature</option><option value="bugfix">Bug fix</option><option value="performance">Performance</option><option value="security">Security</option><option value="breaking_change">Breaking change</option><option value="other">Other</option></select></div>
+  <div id="report-list" class="reports-grid"></div>
+ </section>
+ <section id="inbox" class="page" hidden>
+  <div class="section-head"><div><h2>Human review queue</h2><p id="review-description">Approve, edit, or reject drafts in Telegram.</p></div></div>
+  <div id="inbox-stats" class="metric-grid three"></div><div id="inbox-detail"></div>
+ </section>
+ <section id="rag" class="page" hidden>
+  <div class="rag-intro"><div class="ai-mark" aria-hidden="true">✧</div><h2>Ask the approved knowledge base</h2><p>Get an answer grounded in approved reports, with links and exact quotes.</p></div>
+  <div class="prompt-grid">
+   <button class="prompt" data-question="Which n8n changes could affect automation performance?">n8n performance <span>↗</span></button>
+   <button class="prompt" data-question="What changed in Azure Blob Storage reads?">Azure Blob Storage <span>↗</span></button>
+   <button class="prompt" data-question="What changed in the Formstack Trigger?">Formstack Trigger <span>↗</span></button>
+  </div>
+  <form id="ask-form" class="ask-box"><label for="question">Your question</label><textarea id="question" maxlength="500" rows="3" required placeholder="Which changes should our team test?"></textarea><div class="ask-actions"><span id="ask-status">Local models · embeddinggemma + qwen3:8b</span><button id="ask-button" class="button primary" type="submit">Ask RivalMind →</button></div></form>
+  <div id="answer" aria-live="polite"></div>
+ </section>
+</main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><form id="modal-form"><div class="modal-header"><h2 id="modal-title"></h2><button type="button" class="icon-button" id="close-modal" aria-label="Close">×</button></div><div id="modal-fields"></div><p id="modal-help" class="muted"></p><div id="modal-error" role="alert"></div><div class="modal-actions"><button type="button" class="button secondary" id="cancel-modal">Cancel</button><button type="submit" class="button primary" id="modal-submit">Save</button></div></form></dialog>
+<script>// Browser-only sample data and interactions for the standalone portfolio demo.
+window.rivalmindDemo = (() => {
+  'use strict';
+
+  const now = Date.now();
+  const at = (hours = 0) => new Date(now + hours * 3600000).toISOString();
+  const competitors = [
+    { competitor_id: 'relaygrid', name: 'RelayGrid', domain: 'relaygrid.example' },
+    { competitor_id: 'lumensync', name: 'LumenSync', domain: 'lumensync.example' },
+    { competitor_id: 'fieldwork', name: 'Fieldwork Cloud', domain: 'fieldwork.example' },
+  ].map(row => ({ ...row, is_active: true, monitoring_enabled: true }));
+
+  const sources = [];
+  let nextSource = 0;
+  let nextCompetitor = 0;
+
+  function addSampleSource(competitor, source, active) {
+    const row = {
+      ...source,
+      source_id: 'source-' + ++nextSource,
+      competitor_id: competitor.competitor_id,
+      is_active: active,
+      approved: active,
+      generic_rss: active && source.fetch_method === 'rss',
+      collector: active ? (source.fetch_method === 'rss' ? 'Generic RSS' : 'Status API') : null,
+      monitoring_paused: false,
+      last_status: active ? 'ok' : null,
+      last_checked_at: active ? at(-2) : null,
+      last_success_at: active ? at(-2) : null,
+      next_check_at: active ? at(source.interval_minutes / 60 - 2) : null,
+    };
+    sources.push(row);
+    return row;
+  }
+
+  function seed(competitor, source_type, path, interval_minutes, fetch_method = 'rss', active = true) {
+    addSampleSource(competitor, {
+      source_type, fetch_method, interval_minutes,
+      url: 'https://' + competitor.domain + path,
+    }, active);
+  }
+
+  seed(competitors[0], 'changelog', '/changelog.xml', 360);
+  seed(competitors[0], 'blog', '/blog/feed.xml', 360, 'rss', false);
+  seed(competitors[1], 'blog', '/blog/atom.xml', 180);
+  seed(competitors[2], 'announcements', '/status/v2', 240, 'api');
+
+  function makeDraft(draft_id, competitor, title, slug, published_at, category, importance,
+                     summary, impact, recommendation, outcome) {
+    return {
+      draft_id, tag: competitor.name + ' · ' + title,
+      source_url: 'https://' + competitor.domain + '/notes/' + slug,
+      published_at, prompt_version: 'blog-v1-en',
+      analysis: {
+        category, importance, summary_ua: summary, impact_ua: impact,
+        recommendation_ua: recommendation, expected_result_ua: outcome,
+      },
+    };
+  }
+
+  const exportChange = makeDraft(
+    'exports', competitors[1], 'Exports now include record limits', 'export-limits', at(-20), 'feature', 3,
+    'Scheduled CSV exports now show the maximum number of records per run.',
+    'Teams can identify workflows that may need to split large exports.',
+    'Compare the published limits with the largest scheduled exports in staging.',
+    'Confirm which workflows fit within a single export run.'
+  );
+
+  const incident = makeDraft(
+    'incident', competitors[2], 'Queue processing recovered', 'queue-recovery', at(-32), 'other', 2,
+    'The public status feed reports that delayed jobs cleared after service was restored.',
+    'Some jobs may have run later than expected during the incident.',
+    'Compare scheduled and actual completion times for affected workflows.',
+    'Identify jobs that need a manual follow-up.'
+  );
+
+  const webhooks = makeDraft(
+    'retries', competitors[0], 'Webhook retry window can be configured', 'webhook-retries', at(-4), 'feature', 4,
+    'RelayGrid added a configurable retry window for undelivered webhook requests.',
+    'Teams may be able to align retries with their downstream availability requirements.',
+    'Compare the retry window in staging with an existing webhook recovery policy.',
+    'Observe when delivery retries stop for a test endpoint.'
+  );
+
+  const reports = [exportChange, incident].map((draft, index) => ({
+    ...draft, reviewed_at: at(-16-index*8), final_analysis: draft.analysis,
+  }));
+  const queue = [webhooks];
+  const digest = { enabled: true, unconfirmed: false, preview_items: [reports[0]] };
+  let rejected = 0;
+
+  const questions = [
+    { label: 'Export limits', question: 'What changed in LumenSync scheduled exports?' },
+    { label: 'Webhook retries', question: 'What changed in RelayGrid webhook retries?' },
+    { label: 'Pricing evidence', question: 'Did RelayGrid change its pricing?' },
+  ];
+
+  function sourceCheck(row, competitor) {
+    try {
+      const url = new URL(row.url);
+      return url.protocol === 'https:' && !url.username && !url.password && !url.port && !url.hash
+        && (url.hostname === competitor.domain || url.hostname.endsWith('.' + competitor.domain));
+    } catch {
+      return false;
+    }
+  }
+
+  function snapshot() {
+    return {
+      ok: true, as_of: new Date().toISOString(), catalog_version: 3,
+      stats: { competitors: competitors.length, sources: sources.length, approved: reports.length,
+        indexed: reports.length, pending: queue.length, events: 8 },
+      competitors: competitors.map(row => ({
+        ...row, source_count: sources.filter(source => source.competitor_id === row.competitor_id).length,
+      })),
+      sources: sources.map(row => {
+        const competitor = competitors.find(c => c.competitor_id === row.competitor_id);
+        return {
+          ...row, domain: competitor.domain, competitor_name: competitor.name,
+          competitor_active: competitor.monitoring_enabled,
+          rss_eligible: row.fetch_method === 'rss' && !row.approved && sourceCheck(row, competitor),
+        };
+      }),
+      schedule: { sources: sources.filter(row => row.collector === 'Status API').map(row => ({
+        source_id: row.source_id, source: 'Fieldwork Cloud · Status API',
+        paused: row.monitoring_paused || !competitors[2].monitoring_enabled,
+        status: 'waiting', interval_minutes: row.interval_minutes,
+        last_run_utc: row.last_success_at, due_utc: row.next_check_at,
+      })) },
+      reports: [...reports],
+      inbox: { approved: reports.length, pending: queue.length, rejected, next_draft: queue[0] },
+      digest: { ...digest, preview_items: [...digest.preview_items] },
+    };
+  }
+
+  function answer(question) {
+    const search = question.toLowerCase();
+    const topic = !/pric|cost|fee/.test(search)
+      && (search.includes('export') ? exportChange : search.includes('retr') ? webhooks : null);
+    const report = reports.find(item => item.draft_id === topic?.draft_id);
+    if (!report) {
+      return { ok: true, insufficient: true, state: 'insufficient',
+        answer_ua: 'The approved sample reports do not contain enough evidence to answer this question.',
+        sources: [] };
+    }
+    const text = report.final_analysis.summary_ua;
+    return {
+      ok: true, state: 'answer', answer_ua: text + ' [1]',
+      sources: [{ id: 1, url: report.source_url, tag: report.tag, score: 0.87 }],
+      findings: [{ evidence: [{ source_id: 1, quote: text }] }],
+    };
+  }
+
+  function validateBatch(batch, competitor) {
+    const seen = new Set(sources.filter(row => row.competitor_id === competitor.competitor_id).map(row => row.url));
+    for (const source of batch) {
+      let url;
+      try { url = new URL(source.url); } catch { throw Error('invalid_source'); }
+      if (url.protocol !== 'https:' || url.username || url.password || url.port || url.hash
+        || !Number.isInteger(source.interval_minutes) || source.interval_minutes < 15 || source.interval_minutes > 10080) {
+        throw Error('invalid_source');
+      }
+      if (seen.has(source.url)) throw Error('duplicate_source');
+      seen.add(source.url);
+    }
+  }
+
+  function request(path, data) {
+    if (path === '/api/snapshot') return snapshot();
+    if (path === '/api/ask') return answer(data.question);
+    if (path === '/api/demo/review') {
+      const draft = queue[0];
+      if (!draft || draft.draft_id !== data.draft_id) throw Error('not_found');
+      if (data.decision === 'approve') {
+        const report = { ...draft, final_analysis: draft.analysis, reviewed_at: new Date().toISOString() };
+        reports.unshift(report);
+        digest.preview_items.push(report);
+      } else if (data.decision === 'reject') {
+        rejected++;
+      } else {
+        throw Error('invalid_request');
+      }
+      queue.shift();
+      return { ok: true };
+    }
+    if (path === '/api/competitors/add') {
+      const domain = data.domain.trim().toLowerCase();
+      if (!/^[a-z0-9]+(?:[.-][a-z0-9]+)*\.[a-z]{2,63}$/.test(domain)) throw Error('invalid_domain');
+      if (competitors.some(row => row.domain === domain)) throw Error('source_conflict');
+      const row = { competitor_id: 'competitor-' + ++nextCompetitor, domain, name: data.name.trim(),
+        is_active: true, monitoring_enabled: true };
+      if (!row.name) throw Error('invalid_request');
+      validateBatch(data.sources, row);
+      competitors.push(row);
+      data.sources.forEach(source => addSampleSource(row, source, false));
+      return { ok: true, sources: data.sources, inserted: data.sources.length };
+    }
+    const source = sources.find(row => row.source_id === data.source_id);
+    const competitor = competitors.find(row => row.competitor_id === (data.competitor_id || source?.competitor_id));
+    if (!competitor) throw Error('not_found');
+    if (path === '/api/competitors/update') {
+      if (data.name) competitor.name = data.name.trim();
+      if (typeof data.is_active === 'boolean') competitor.monitoring_enabled = data.is_active;
+    } else if (path === '/api/sources/add-batch') {
+      validateBatch(data.sources, competitor);
+      data.sources.forEach(row => addSampleSource(competitor, row, false));
+      return { ok: true, sources: data.sources, inserted: data.sources.length };
+    } else if (path === '/api/sources/pause') {
+      if (!source?.approved) throw Error('source_not_ready');
+      source.monitoring_paused = data.paused;
+    } else if (path === '/api/sources/activate-rss') {
+      if (!source || source.fetch_method !== 'rss' || !competitor.monitoring_enabled) throw Error('source_not_eligible');
+      if (!sourceCheck(source, competitor)) throw Error('host_out_of_scope');
+      Object.assign(source, { approved: true, generic_rss: true, collector: 'Generic RSS',
+        is_active: true, next_check_at: new Date().toISOString() });
+    } else {
+      throw Error('service_unavailable');
+    }
+    return { ok: true };
+  }
+
+  return Object.freeze({ request, questions });
+})();
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id),session=document.querySelector('meta[name="rm-session"]').content;
+const demo=window.rivalmindDemo;
+const askIdleText=demo?'Sample answers · Fictional evidence':'Local models · embeddinggemma + qwen3:8b';
+let data=null,modalAction=null,modalCompetitor=null,loading=false,sourceSeq=0;
+const labels={overview:'Overview',competitors:'Competitors',reports:'Reports',inbox:'Review inbox',rag:'Ask RivalMind'};
+const categories={feature:'Feature',bugfix:'Bug fix',performance:'Performance',security:'Security',breaking_change:'Breaking change',other:'Other'};
+const sourceTypes={homepage:'Homepage',pricing:'Pricing',blog:'Blog',changelog:'Changelog',releases:'Releases',announcements:'Announcements',other:'Other'};
+const messages={database_unavailable:'Could not connect to the RivalMind database.',write_unconfirmed:'The update could not be confirmed. Refresh the catalogue before trying again.',ai_busy:'The local model is processing another request. Try again in a minute.',invalid_request:'Check the values and try again.',invalid_form:'Check the form fields.',invalid_domain:'Enter a domain without https:// or a path.',invalid_source:'Check the HTTPS URL, method, and interval (15–10,080 minutes).',duplicate_source:'The same source URL was added twice.',source_conflict:'This URL is already saved with different settings.',collection_busy:'Collection is in progress. Try again in a few minutes.',source_not_ready:'Enable the competitor and validate the source first.',collector_not_configured:'This source requires a collector.',rss_service_inactive:'The RSS service is stopped.',rss_service_unavailable:'The RSS service is unavailable.',source_not_eligible:'This source does not meet the RSS activation requirements.',host_out_of_scope:'The URL must be on the competitor’s domain or a subdomain.',nonpublic_dns:'DNS returned a non-public address. The source was blocked.',dns_failed:'The domain could not be resolved.',redirect_not_allowed:'This URL redirects. Enter the final HTTPS feed URL.',not_feed:'The URL did not return an RSS or Atom feed.',not_xml:'The server did not return XML.',no_usable_items:'The feed contains no usable entries on the competitor’s domain.',tls_or_network:'A verified HTTPS connection could not be established.',fetch_timeout:'The source took too long to respond.',xml_invalid:'The feed returned invalid XML.',xml_dtd_blocked:'The XML document type declaration was blocked.',not_found:'Record not found. Refresh the catalogue.',protected_demo_competitor:'A built-in collector depends on this competitor’s identity.',ollama_unavailable:'The local Ollama service did not respond.',embedding_invalid:'The embedding model returned an invalid vector.',quote_not_found:'A model quote could not be verified against the source. Try again.',answer_failed:'The model returned an incomplete answer.',rag_workflow_missing_or_changed:'The verified RAG workflow file is missing or has changed.',node_not_found:'Node.js is unavailable.',service_unavailable:'The service is temporarily unavailable.'};
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=String(text);return n;}
+function clear(n){n.replaceChildren();}
+function add(parent,...children){children.forEach(c=>{if(c!==null&&c!==undefined)parent.append(c)});return parent;}
+function badge(text,kind='neutral'){return el('span','badge '+kind,text);}
+function safeLink(url,label='Source ↗'){try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return el('span','muted','Source unavailable');if(demo){const sample=el('span','muted',label.replace(/ ↗$/,''));sample.title=u.href;return sample;}const a=el('a',null,label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return el('span','muted','Source unavailable')}}
+function date(x){if(!x)return '—';const d=new Date(x);if(!Number.isFinite(d.getTime()))return '—';return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',dateStyle:'medium',timeStyle:'short'}).format(d);}
+function empty(text){return el('div','empty',text);}
+function showBanner(text,error=false){const n=$('banner');n.hidden=false;n.textContent=text;n.className='banner'+(error?' error':'');}
+function hideBanner(){$('banner').hidden=true;}
+function openPage(page){if(!labels[page])return;document.querySelectorAll('.page').forEach(s=>s.hidden=s.id!==page);document.querySelectorAll('.nav').forEach(b=>{const active=b.dataset.page===page;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('page-title').textContent=$('crumb').textContent=labels[page];window.scrollTo(0,0);}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.open)));
+async function api(path,payload){if(demo)return demo.request(path,payload);const headers={'X-RM-Session':session};let opts={headers,cache:'no-store'};if(payload!==undefined){headers['Content-Type']='application/json';opts={...opts,method:'POST',body:JSON.stringify(payload)}}const r=await fetch(path,opts);let j;try{j=await r.json()}catch{throw Error('service_unavailable')}if(!r.ok||j.ok!==true)throw Error(j.reason||'service_unavailable');return j;}
+function errorText(e){return messages[e.message]||'Error · '+e.message;}
+function metric(label,val,sub,icon=''){return add(el('div','metric'),add(el('div','metric-label'),el('div',null,label),el('span',null,icon)),el('div','metric-value',val??'—'),el('small',null,sub));}
+function reportCard(r,full=false){const a=r.final_analysis||{};const card=el('article','report');add(card,add(el('div','report-top'),badge(categories[a.category]||'Other'),badge('Importance '+(a.importance??'—')+'/5',a.importance>=4?'warn':'neutral')),el('h3',null,r.tag||'Report'),el('p',null,a.summary_ua||''));
+ if(full&&a.impact_ua)add(card,el('p','impact',a.impact_ua));
+ if(a.recommendation_ua){const details=el('details');if(full)details.open=true;add(details,el('summary',null,'Recommended action'),el('p',null,a.recommendation_ua));if(a.expected_result_ua)add(details,el('p','muted','Expected result · '+a.expected_result_ua));card.append(details);}
+ add(card,add(el('div','report-foot'),el('span',null,date(r.reviewed_at||r.published_at)),safeLink(r.source_url)));return card;}
+function table(parent,head,rows){clear(parent);if(!rows.length){parent.append(empty('No records yet.'));return;}const t=el('table','table'),th=el('thead'),tr=el('tr');head.forEach(h=>tr.append(el('th',null,h)));th.append(tr);t.append(th);const body=el('tbody');rows.forEach(row=>{const tr=el('tr');row.forEach(cell=>{const td=el('td');if(cell instanceof Node)td.append(cell);else td.textContent=cell??'—';tr.append(td);});body.append(tr)});t.append(body);parent.append(add(el('div','table-wrap'),t));}
+function renderReports(){if(!data)return;const q=$('report-search').value.trim().toLowerCase(),cat=$('report-category').value;clear($('report-list'));const matching=(data.reports||[]).filter(r=>{const a=r.final_analysis||{};return(!cat||a.category===cat)&&(!q||[r.tag,a.summary_ua,a.impact_ua,a.recommendation_ua].some(t=>typeof t==='string'&&t.toLowerCase().includes(q)));});if(matching.length)matching.forEach(r=>$('report-list').append(reportCard(r,true)));else $('report-list').append(empty('No reports match these filters.'));}
+function render(){const s=data.stats||{},i=data.inbox||{};clear($('metrics'));add($('metrics'),metric('Competitors',s.competitors,'In the catalogue','◉'),metric('Sources',s.sources,'Registered','◫'),metric('Approved',s.approved,'Indexed · '+(s.indexed??0),'✓'),metric('Pending review',s.pending,'Change events · '+(s.events??0),'▣'));$('nav-pending').textContent=s.pending??0;
+ clear($('recent-reports'));const rs=(data.reports||[]).slice(0,4);if(rs.length)rs.forEach(r=>$('recent-reports').append(reportCard(r)));else $('recent-reports').append(empty('No approved reports yet.'));
+ const generic=(data.sources||[]).filter(r=>r.generic_rss).map(r=>({source:r.competitor_name+' · '+(sourceTypes[r.source_type]||'RSS'),paused:!r.competitor_active||r.monitoring_paused||!r.is_active,status:r.last_status==='error'?'error':Date.parse(r.next_check_at)<=Date.now()?'due':'waiting',last_run_utc:r.last_success_at,due_utc:r.competitor_active&&!r.monitoring_paused&&r.is_active?r.next_check_at:null,interval_minutes:r.interval_minutes}));
+ const schedule=[...(data.schedule?.sources||[]),...generic];table($('schedule'),['Source','Status','Last check','Next check','Interval'],schedule.map(r=>[r.source,badge(r.paused?'Paused':r.status==='waiting'?'Scheduled':r.status==='due'?'Due':r.status==='error'?'Collection failed':r.status,r.paused?'neutral':r.status==='waiting'?'good':r.status==='due'?'warn':'bad'),date(r.last_run_utc),date(r.due_utc),r.interval_minutes%60===0?(r.interval_minutes/60)+' hr':r.interval_minutes+' min']));
+ renderDigest();
+ renderCatalog();
+ renderReports();renderInbox(i);
+}
+function renderDigest(){
+ const panel=$('digest'), dg=data.digest||{};
+ clear(panel);
+ if(demo){
+  const items=dg.preview_items||[];
+  const details=add(el('details','demo-digest'),el('summary',null,'Preview the next digest'));
+  if(items.length){
+   const text=add(el('div','demo-digest-text'),el('h3',null,'RivalMind · Daily competitor digest'));
+   for(const item of items){
+    const a=item.final_analysis;
+    text.append(add(el('section',null),el('h4',null,item.tag+' · '+a.importance+'/5'),
+     el('p',null,a.summary_ua),el('p',null,'Action: '+a.recommendation_ua)));
+   }
+   text.append(el('p','muted',items.length+(items.length===1?' report included':' reports included')));
+   details.append(text);
+  }
+  else details.append(el('p','muted','No approved reports are waiting for the next digest.'));
+  add(panel,badge('Simulated delivery','neutral'),details);
+  return;
+ }
+ add(panel,badge(dg.unconfirmed?'Delivery unconfirmed':dg.enabled?'Enabled':'Disabled',dg.unconfirmed?'bad':dg.enabled?'good':'neutral'),el('p',null,'Last confirmed delivery · '+date(dg.last_confirmed)));
+}
+function renderInbox(i){
+ const container=$('inbox-detail');
+ clear($('inbox-stats'));
+ add($('inbox-stats'),metric('Pending',i.pending,'Awaiting human review'),metric('Approved',i.approved,'Available for reporting'),metric('Rejected',i.rejected,'Excluded from reports'));
+ clear(container);
+ const draft=i.next_draft;
+ if(!draft){container.append(empty('No drafts are awaiting review.'));return;}
+ const card=add(el('article','report'),
+  add(el('div','report-top'),badge('Awaiting review','warn'),el('span','muted',draft.prompt_version)),
+  el('h3',null,draft.tag),el('p',null,draft.analysis?.summary_ua),el('p','impact',draft.analysis?.impact_ua));
+ if(demo){
+  const controls=el('div','demo-review-actions');
+  for(const [decision,label] of [['approve','Approve draft'],['reject','Reject draft']]){
+   controls.append(actionButton(label,button=>{
+    if(!window.confirm(label+' in this demo?'))return;
+    change('/api/demo/review',{draft_id:draft.draft_id,decision},button,decision==='approve'?'Draft approved. It can now appear in reports and the digest preview.':'Draft rejected.');
+   },decision==='approve'?'primary':'secondary'));
+  }
+  add(card,controls,safeLink(draft.source_url));
+ }else{
+  add(card,el('p','muted','Open the review card in Telegram to record a decision.'),safeLink(draft.source_url));
+ }
+ container.append(card);
+}
+async function refresh(){if(loading)return;loading=true;$('refresh').disabled=true;try{data=await api('/api/snapshot');render();hideBanner();$('connection-dot').className='dot';$('connection-text').textContent=demo?'Demo data loaded':'Database connected';$('last-refresh').textContent='Updated '+date(data.as_of);}catch(e){$('connection-dot').className='dot error';$('connection-text').textContent='Disconnected';showBanner(errorText(e),true);}finally{loading=false;$('refresh').disabled=false;}}
+$('refresh').addEventListener('click',refresh);$('report-search').addEventListener('input',renderReports);$('report-category').addEventListener('change',renderReports);
+function sourceState(r){
+ if(!r.competitor_active||r.monitoring_paused)return ['Paused','neutral'];
+ if(!r.collector)return [r.rss_eligible?'Ready to validate':r.fetch_method==='rss'?'Check the feed domain':'Collector required','warn'];
+ if(!r.approved)return ['Validation required','warn'];
+ if(r.generic_rss){
+  if(!r.is_active)return ['Inactive','neutral'];
+  if(r.last_status==='error')return ['Collection failed','bad'];
+  if(!r.last_success_at)return ['Awaiting first collection','warn'];
+  if(Date.parse(r.next_check_at)<=Date.now())return ['Due','warn'];
+  return ['Monitoring enabled','good'];
+ }
+ const status=data.schedule?.sources?.find(x=>x.source_id===r.source_id);
+ if(status?.paused)return ['Paused','neutral'];
+ if(status?.status==='due')return ['Due','warn'];
+ if(status?.status==='waiting')return ['Monitoring enabled','good'];
+ return ['Check schedule','bad'];
+}
+function actionButton(label,fn,cls='secondary'){const b=el('button','button '+cls,label);b.type='button';b.addEventListener('click',()=>fn(b));return b;}
+async function change(path,payload,button,message){button.disabled=true;try{await api(path,payload);await refresh();showBanner(message);}catch(e){showBanner(errorText(e),true);}finally{button.disabled=false;}}
+function renderCatalog(){
+ const list=$('competitor-list');clear(list);
+ if(![2,3].includes(data.catalog_version)){$('add-competitor').disabled=true;list.append(empty('Apply the catalog controls migration (039) and restart the dashboard.'));return;}
+ $('add-competitor').disabled=false;
+ const competitors=data.competitors||[], sources=data.sources||[];
+ for(const c of competitors){
+  const rows=sources.filter(r=>r.competitor_id===c.competitor_id), active=rows.filter(r=>r.collector&&r.approved&&c.monitoring_enabled&&!r.monitoring_paused&&(!r.generic_rss||r.is_active)).length;
+  const card=el('article','competitor');
+  add(card,add(el('div','competitor-head'),el('span','logo-square',(c.name||'?').slice(0,2).toUpperCase()),add(el('div','competitor-name'),el('h3',null,c.name),el('small',null,c.domain)),badge(!c.monitoring_enabled?'Paused':active?'Monitoring active':'No active sources',!c.monitoring_enabled?'neutral':active?'good':'warn')));
+  const buttons=el('div','competitor-actions');
+  if(!['n8n.io','make.com','zapier.com'].includes(c.domain))buttons.append(actionButton('Edit',()=>openModal('update_competitor',c)));
+  buttons.append(actionButton(c.monitoring_enabled?'Pause monitoring':'Resume',b=>{
+   if(c.monitoring_enabled&&!window.confirm('Pause collection for all sources belonging to '+c.name+'?'))return;
+   change('/api/competitors/update',{competitor_id:c.competitor_id,name:null,is_active:!c.monitoring_enabled},b,c.monitoring_enabled?'Monitoring paused.':'Monitoring resumed. Individually paused sources are still paused.');
+  }));
+  if(c.is_active)buttons.append(actionButton('+ Sources',()=>openModal('add_sources',c),'primary'));
+  add(card,add(el('div','competitor-info'),el('span',null,active+' monitored · '+(c.source_count??rows.length)+' sources'),buttons));
+  const sourceList=el('div','competitor-sources');
+  if(!rows.length)sourceList.append(el('p','muted','No sources added yet.'));
+  for(const r of rows){
+   const [status,tone]=sourceState(r), info=el('div','source-info'), row=el('div','source-row');
+   add(info,add(el('div','source-title'),el('strong',null,sourceTypes[r.source_type]||r.source_type),el('span','muted',r.fetch_method.toUpperCase()+' · '+r.interval_minutes+' min')),add(el('div','source-url'),safeLink(r.url,r.url)),badge(status,tone));
+   if(r.generic_rss&&r.last_checked_at)info.append(el('small','muted','Last check · '+date(r.last_checked_at)));
+   if(r.generic_rss&&r.rss_error)info.append(el('small','muted',messages[r.rss_error]||r.rss_error));
+   row.append(info);
+   if(r.rss_eligible&&c.monitoring_enabled){
+    row.append(actionButton('Validate and enable',b=>{
+     if(!window.confirm('Validate '+r.url+' and collect the feed every '+r.interval_minutes+' minutes?'))return;
+     b.textContent='Validating…';
+     change('/api/sources/activate-rss',{source_id:r.source_id},b,'Feed validated and enabled. The first collection will run on schedule.').finally(()=>b.textContent='Validate and enable');
+    },'primary'));
+   }
+   if(r.collector&&r.approved&&c.monitoring_enabled){
+    row.append(actionButton(r.monitoring_paused?'Resume':'Pause',b=>change('/api/sources/pause',{competitor_id:c.competitor_id,source_id:r.source_id,paused:!r.monitoring_paused},b,r.monitoring_paused?'Source resumed.':'Source paused.')));
+   }
+   sourceList.append(row);
+  }
+  card.append(sourceList);list.append(card);
+ }
+ if(!competitors.length)list.append(empty('Add your first competitor.'));
+}
+function field(name,label,type,value,options){const wrap=el('div','field');const n=el(type==='select'?'select':'input');n.name=name;n.id='modal-'+name;n.required=true;if(type==='select'){(options||[]).forEach(([v,t])=>{const o=el('option',null,t);o.value=v;n.append(o)});}else{n.type=type;if(type==='number'){n.min='15';n.max='10080';n.step='1'}if(type==='url')n.placeholder='https://example.com/feed.xml';}if(value!==undefined&&value!==null)n.value=value;const l=el('label',null,label);l.htmlFor=n.id;add(wrap,l,n);return wrap;}
+function sourceEditor(fields,required){
+ const wrapper=el('div','source-editor'),title=el('strong',null,'Sources'),rows=el('div','source-inputs');
+ const plus=actionButton('+ Add another source',()=>appendRow()); 
+ function sync(){const count=rows.children.length;plus.disabled=count>=8;rows.querySelectorAll('.remove-source').forEach(b=>b.disabled=required&&count===1);}
+ function appendRow(){
+  if(rows.children.length>=8)return;
+  const prefix='src'+(++sourceSeq)+'-';const row=el('fieldset','source-input-row');
+  const remove=actionButton('Remove',()=>{row.remove();sync();});remove.classList.add('remove-source');
+  const type=field(prefix+'type','Source type','select','blog',Object.entries(sourceTypes)),
+   method=field(prefix+'method','Method','select','rss',[['rss','RSS / Atom'],['api','API'],['html','HTML']]),
+   url=field(prefix+'url','HTTPS URL','url'), interval=field(prefix+'interval','Interval (min)','number',360);
+  [type,method,url,interval].forEach((f,i)=>f.querySelector('input,select').dataset.sourceKey=['source_type','fetch_method','url','interval_minutes'][i]);
+  add(row,add(el('div','source-row-head'),el('span','muted','New source'),remove),url,add(el('div','source-field-grid'),type,method,interval));
+  rows.append(row);sync();
+ }
+ add(wrapper,title,rows,plus);fields.append(wrapper);if(required)appendRow();sync();
+}
+function collectSources(){return [...$('modal-fields').querySelectorAll('.source-input-row')].map(row=>{const r={};row.querySelectorAll('[data-source-key]').forEach(n=>r[n.dataset.sourceKey]=n.dataset.sourceKey==='interval_minutes'?Number(n.value):n.value);return r;});}
+function openModal(action,c=null){if(!data)return;modalAction=action;modalCompetitor=c;const fields=$('modal-fields');clear(fields);$('modal-error').textContent='';$('modal-submit').disabled=false;
+ if(action==='add_competitor'){
+  $('modal-title').textContent='New competitor';add(fields,field('name','Name','text'),field('domain','Domain without https://','text'));sourceEditor(fields,false);$('modal-help').textContent='Add up to eight sources at once. Validate RSS or Atom feeds on the competitor’s domain to enable monitoring. API and HTML sources require a collector.';
+ }else if(action==='add_sources'){
+  $('modal-title').textContent='Add sources';if(!c?.is_active)return;
+  fields.append(el('p','muted',c.name+' · '+c.domain));sourceEditor(fields,true);$('modal-help').textContent='Enter one URL per source. Sources are saved together. Validate each RSS feed to enable it.';
+ }else{
+  $('modal-title').textContent='Edit competitor';add(fields,field('name','Name','text',c.name));$('modal-help').textContent='Update the name shown in the catalogue and source list.';
+ }
+ $('modal').showModal();
+}
+$('add-competitor').addEventListener('click',()=>openModal('add_competitor'));
+for(const id of ['close-modal','cancel-modal'])$(id).addEventListener('click',()=>$('modal').close());
+$('modal-form').addEventListener('submit',async e=>{e.preventDefault();const submit=$('modal-submit');submit.disabled=true;$('modal-error').textContent='';try{
+ const fd=new FormData(e.target);let p,path;
+ if(modalAction==='add_competitor'){path='/api/competitors/add';p={name:fd.get('name'),domain:fd.get('domain'),sources:collectSources()};}
+ else if(modalAction==='add_sources'){path='/api/sources/add-batch';p={competitor_id:modalCompetitor.competitor_id,sources:collectSources()};}
+ else{path='/api/competitors/update';p={competitor_id:modalCompetitor.competitor_id,name:fd.get('name'),is_active:null};}
+ const r=await api(path,p);$('modal').close();await refresh();showBanner(r.sources?'Saved. Sources added · '+r.inserted+'.': 'Changes saved.');
+ }catch(error){$('modal-error').textContent=errorText(error);}finally{submit.disabled=false;}});
+document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{$('question').value=b.dataset.question;$('question').focus();}));
+$('ask-form').addEventListener('submit',async e=>{e.preventDefault();const q=$('question').value.trim();if(!q)return;const button=$('ask-button');button.disabled=true;$('ask-status').textContent=demo?'Looking up the sample reports…':'Retrieving evidence and drafting an answer…';clear($('answer'));$('answer').append(empty(demo?'Checking the demo evidence…':'The local model is working. This can take up to two minutes.'));try{const r=await api('/api/ask',{question:q});clear($('answer'));const a=el('article','panel answer-panel');add(a,add(el('div','report-top'),el('h3',null,'RivalMind answer'),badge(r.insufficient||r.state==='insufficient'?'Insufficient evidence':demo?'Sample answer':'AI-generated','warn')),el('div','answer-text',r.answer_ua||'There is not enough evidence to answer.'));
+ if(r.sources?.length){a.append(el('h3',null,'Sources'));r.sources.forEach(s=>{const row=add(el('div','citation'),safeLink(s.url,'['+s.id+'] '+s.tag+' ↗'),el('small',null,'Similarity · '+Number(s.score).toFixed(3)));const quotes=(r.findings||[]).flatMap(f=>f.evidence||[]).filter(v=>v.source_id===s.id);quotes.forEach(v=>row.append(el('small',null,'“'+v.quote+'”')));a.append(row);});}
+ a.append(el('p','muted','Check AI findings against their cited excerpts.'));$('answer').append(a);
+ }catch(err){clear($('answer'));$('answer').append(empty(errorText(err)));}finally{button.disabled=false;$('ask-status').textContent=askIdleText;}});
+if(demo){
+ $('demo-notice').hidden=false;
+ $('review-description').textContent='Try an approval or rejection in this simulated Telegram review.';
+ $('ask-status').textContent=askIdleText;
+ document.querySelectorAll('[data-question]').forEach((button,index)=>{
+  const {label,question}=demo.questions[index];
+  button.dataset.question=question;
+  button.replaceChildren(document.createTextNode(label+' '),el('span',null,'↗'));
+ });
+}
+refresh();
+</script>
+</body>
+</html>
