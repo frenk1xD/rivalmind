@@ -7,6 +7,8 @@ RivalMind monitors public product updates and turns them into a daily briefing. 
 **Role** · End-to-end design and implementation  
 **Stack** · n8n, Python, PostgreSQL, pgvector, Ollama, Docker, Telegram
 
+[Open the interactive demo](https://frenk1xd.github.io/rivalmind/demo.html) · [Explore five n8n workflows](https://frenk1xd.github.io/rivalmind/workflows.html)
+
 ## Try the demo
 
 Download [demo.html](demo.html) and open it in a browser. The dashboard runs offline with fictional competitors and reports. Review decisions, source controls, digest delivery and answers are simulated. Reload to reset the session.
@@ -16,6 +18,24 @@ Download [demo.html](demo.html) and open it in a browser. The dashboard runs off
 3. On **Overview**, expand **Preview the next digest** to see the report and recommended action. Ask the same question again to see the answer with a cited excerpt.
 
 ![RivalMind demo overview with fictional competitors, approved reports, source status and the digest preview](assets/dashboard-overview.png)
+
+## Inside the workflows
+
+**96 nodes across five selected n8n workflows.** The collection map below follows one four-source run. Each source checks whether work is due before fetching data. A skipped source or a validation failure follows a separate path to its result, so the next source can proceed.
+
+[![Collection workflow with 47 nodes across GitHub releases, Zapier RSS, Make status and the n8n blog](collection.png)](collection.png)
+
+[Open the full-size map](collection.png) · [Follow individual connections](https://frenk1xd.github.io/rivalmind/workflows.html#collection)
+
+| Workflow | Nodes | What to look for |
+| --- | ---: | --- |
+| [Source collection](https://frenk1xd.github.io/rivalmind/workflows.html#collection) | 47 | Reservation checks, source-specific parsing and a combined run summary |
+| [Blog analysis](https://frenk1xd.github.io/rivalmind/workflows.html#analysis) | 10 | Structured model output and evidence IDs checked before review |
+| [Daily digest](https://frenk1xd.github.io/rivalmind/workflows.html#digest) | 18 | Separate preview and delivery paths, recipient checks and receipt confirmation |
+| [Embedding indexer](https://frenk1xd.github.io/rivalmind/workflows.html#index) | 10 | Approved material only, with vector validation before storage |
+| [Cited Q&A](https://frenk1xd.github.io/rivalmind/workflows.html#search) | 11 | A decision to skip generation when evidence is insufficient |
+
+The maps use exported node names, types and connections, plus the schedule trigger verified in the n8n editor. They omit private settings and execution data. The [blog worker](examples/blog-worker.n8n.json) also includes runnable JavaScript checks described below.
 
 ## Why I built it
 
